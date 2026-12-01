@@ -84,6 +84,7 @@
             '<button id="chatbot-toggle" type="button" aria-label="Open chat">💬</button>' +
             '<div id="chatbot-panel">' +
             '  <div id="chatbot-header"><span>Chandrabadni Homestay</span><button id="chatbot-close" type="button" aria-label="Close chat">×</button></div>' +
+            '  <div id="chatbot-chips"></div>' +
             '  <div id="chatbot-messages"></div>' +
             '  <div id="chatbot-input-wrap">' +
             '    <input id="chatbot-input" type="text" placeholder="Ask about homestay, packages, contact..." />' +
@@ -131,6 +132,19 @@
             chatHistory.push({ role: 'bot', content: reply });
             addMessage(reply, false);
         }
+
+        var chipsEl = document.getElementById('chatbot-chips');
+        ['Pricing', 'Packages', 'Location & how to reach', 'Experiences', 'How to book'].forEach(function (label) {
+            var chip = document.createElement('button');
+            chip.type = 'button';
+            chip.className = 'chatbot-chip';
+            chip.textContent = label;
+            chip.addEventListener('click', function () {
+                inputEl.value = label;
+                send();
+            });
+            chipsEl.appendChild(chip);
+        });
 
         toggle.addEventListener('click', openPanel);
         closeBtn.addEventListener('click', closePanel);

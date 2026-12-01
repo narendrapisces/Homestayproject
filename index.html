@@ -5,6 +5,18 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Chandrabadni Homestay | Eco-Friendly Homestay at Chandrabadni Temple Foothills</title>
     <meta name="description" content="Experience authentic Pahadi village life at Chandrabadni Homestay near Chandrabadni Temple, Tehri, Uttarakhand. Trekking, organic food, and peaceful Himalayan views.">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Chandrabadni Homestay">
+    <meta property="og:title" content="Chandrabadni Homestay | Eco-Friendly Homestay at Chandrabadni Temple Foothills">
+    <meta property="og:description" content="Experience authentic Pahadi village life at Chandrabadni Homestay near Chandrabadni Temple, Tehri, Uttarakhand. Trekking, organic food, and peaceful Himalayan views.">
+    <meta property="og:url" content="https://chandrabadnihomestay.in/">
+    <meta property="og:image" content="https://chandrabadnihomestay.in/karas.jpg">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Chandrabadni Homestay | Eco-Friendly Homestay at Chandrabadni Temple Foothills">
+    <meta name="twitter:description" content="Authentic Pahadi village life near Chandrabadni Temple, Tehri, Uttarakhand. Trekking, organic food, Himalayan views.">
+    <meta name="twitter:image" content="https://chandrabadnihomestay.in/karas.jpg">
+    <meta name="theme-color" content="#2d5016">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🌿</text></svg>">
     <style>
         * {
             margin: 0;
@@ -126,8 +138,8 @@
         .hero {
             height: 100vh;
             min-height: 550px;
-            background: linear-gradient(135deg, rgba(45, 80, 22, 0.85), rgba(107, 142, 35, 0.7)),
-                        url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800"><rect fill="%232d5016" width="1200" height="800"/><path fill="%236b8e23" opacity="0.3" d="M0 400 Q300 200 600 400 T1200 400 V800 H0 Z"/><circle fill="%23f4a460" opacity="0.2" cx="200" cy="150" r="100"/><circle fill="%23f4a460" opacity="0.2" cx="900" cy="600" r="150"/></svg>');
+            background: linear-gradient(135deg, rgba(45, 80, 22, 0.78), rgba(107, 142, 35, 0.55)),
+                        url('karas.jpg');
             background-size: cover;
             background-position: center;
             display: flex;
@@ -234,7 +246,9 @@
         }
 
         .about-image {
-            max-width: 280px;
+            max-width: 460px;
+            width: 100%;
+            margin: 0 auto;
         }
 
         .about-image img {
@@ -859,6 +873,28 @@
             color: var(--dark);
             box-shadow: 0 2px 8px rgba(0,0,0,0.08);
         }
+
+        #chatbot-chips {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            padding: 10px 16px 0;
+            background: var(--light);
+        }
+        .chatbot-chip {
+            padding: 6px 12px;
+            border-radius: 999px;
+            border: 1px solid var(--secondary);
+            background: var(--white);
+            color: var(--primary);
+            font-size: 0.82rem;
+            font-weight: 600;
+            cursor: pointer;
+        }
+        .chatbot-chip:hover {
+            background: var(--primary);
+            color: var(--white);
+        }
         #chatbot-input-wrap {
             padding: 12px 16px;
             background: var(--white);
@@ -997,7 +1033,7 @@
                     </div>
                 </div>
                 <div class="about-image">
-                    <img src="chandrabadni_temple.png" alt="Chandrabadni Temple atop a mountain peak above the clouds, with snow-capped Himalayas in the background">
+                    <img src="chandrabadni_temple.png" alt="Chandrabadni Temple atop a mountain peak above the clouds, with snow-capped Himalayas in the background" loading="lazy" decoding="async">
                 </div>
             </div>
 
@@ -1257,6 +1293,34 @@
             <div style="text-align: center; margin-top: 2.5rem;">
                 <a href="https://wa.me/918954979703?text=Hi%2C%20I%20am%20interested%20in%20booking%20Chandrabadni%20Homestay" target="_blank" class="btn" style="font-size: 1.1rem; padding: 1rem 2.5rem;">💬 Book via WhatsApp</a>
             </div>
+            <form id="bookingForm" style="max-width: 560px; margin: 2.5rem auto 0; background: rgba(255,255,255,0.08); padding: 1.5rem; border-radius: 15px; text-align: left;">
+                <h3 style="text-align: center; margin-bottom: 1rem;">📅 Booking Enquiry</h3>
+                <label style="display:block; margin-bottom: 0.9rem;">Your name
+                    <input type="text" id="bfName" required style="width:100%; margin-top:0.3rem; padding:0.6rem; border-radius:8px; border:none;">
+                </label>
+                <div style="display:flex; gap:1rem; flex-wrap:wrap;">
+                    <label style="flex:1; min-width:150px;">Check-in
+                        <input type="date" id="bfCheckin" required style="width:100%; margin-top:0.3rem; padding:0.6rem; border-radius:8px; border:none;">
+                    </label>
+                    <label style="flex:1; min-width:150px;">Check-out
+                        <input type="date" id="bfCheckout" required style="width:100%; margin-top:0.3rem; padding:0.6rem; border-radius:8px; border:none;">
+                    </label>
+                </div>
+                <div style="display:flex; gap:1rem; flex-wrap:wrap; margin-top:0.9rem;">
+                    <label style="flex:1; min-width:150px;">Guests
+                        <input type="number" id="bfGuests" min="1" max="30" value="2" required style="width:100%; margin-top:0.3rem; padding:0.6rem; border-radius:8px; border:none;">
+                    </label>
+                    <label style="flex:1; min-width:150px;">Package
+                        <select id="bfPackage" style="width:100%; margin-top:0.3rem; padding:0.6rem; border-radius:8px; border:none;">
+                            <option>Weekend Escape (3 Days / 2 Nights)</option>
+                            <option>Complete Experience (5 Days / 4 Nights)</option>
+                            <option>Custom / Not sure yet</option>
+                        </select>
+                    </label>
+                </div>
+                <button type="submit" class="btn" style="width:100%; margin-top:1.2rem;">💬 Send Enquiry on WhatsApp</button>
+                <p style="text-align:center; font-size:0.85rem; opacity:0.8; margin-top:0.6rem;">Opens WhatsApp with your details filled in — just press send there.</p>
+            </form>
 
             <div class="map-container">
                 <iframe
@@ -1295,54 +1359,57 @@
         <div class="container">
             <h2 class="section-title">Photo Gallery</h2>
             <p style="text-align: center; max-width: 700px; margin: 0 auto 1.5rem; color: var(--dark);">Moments from Chandrabadni Homestay, the temple, and the village.</p>
+            <div style="max-width: 900px; margin: 0 auto 2rem; border-radius: 16px; overflow: hidden; box-shadow: 0 10px 30px rgba(0,0,0,0.12);">
+                <video controls preload="none" poster="karas.jpg" style="width: 100%; display: block;" aria-label="Video of Karas village and the homestay surroundings">
+                    <source src="Village_video.mp4" type="video/mp4">
+                    Your browser does not support the video tag.
+                </video>
+            </div>
             <div class="gallery-grid">
                 <div class="gallery-item">
-                    <img src="chandrabadni_temple.png" alt="Chandrabadni Temple above the clouds">
+                    <img src="chandrabadni_temple.png" alt="Chandrabadni Temple above the clouds" loading="lazy" decoding="async">
                 </div>
                 <div class="gallery-item">
-                    <img src="karas.jpg" alt="Karas village">
+                    <img src="karas.jpg" alt="Karas village" loading="lazy" decoding="async">
                 </div>
                 <div class="gallery-item">
-                    <img src="view_from_chandrabadni.jpg" alt="View from Chandrabadni">
+                    <img src="view_from_chandrabadni.jpg" alt="View from Chandrabadni" loading="lazy" decoding="async">
                 </div>
                 <div class="gallery-item">
-                    <img src="view_of_temple_from_property.jpeg" alt="View of temple from the property">
+                    <img src="view_of_temple_from_property.jpeg" alt="View of temple from the property" loading="lazy" decoding="async">
                 </div>
                 <div class="gallery-item">
-                    <img src="oak_forest_view_from_property.jpeg" alt="Oak forest view from property">
+                    <img src="oak_forest_view_from_property.jpeg" alt="Oak forest view from property" loading="lazy" decoding="async">
                 </div>
                 <div class="gallery-item">
-                    <img src="another_beautiful_eve.jpeg" alt="Evening at the homestay">
+                    <img src="another_beautiful_eve.jpeg" alt="Evening at the homestay" loading="lazy" decoding="async">
                 </div>
                 <div class="gallery-item">
-                    <img src="view_at_eveining.jpeg" alt="View at evening">
+                    <img src="view_at_eveining.jpeg" alt="View at evening" loading="lazy" decoding="async">
                 </div>
                 <div class="gallery-item">
-                    <img src="night_view.jpeg" alt="Night view">
+                    <img src="night_view.jpeg" alt="Night view" loading="lazy" decoding="async">
                 </div>
                 <div class="gallery-item">
-                    <img src="night_view_2.jpeg" alt="Night view">
+                    <img src="night_view_2.jpeg" alt="Night view" loading="lazy" decoding="async">
                 </div>
                 <div class="gallery-item">
-                    <img src="snow_fall.jpg" alt="Snowfall">
+                    <img src="snow_fall.jpg" alt="Snowfall" loading="lazy" decoding="async">
                 </div>
                 <div class="gallery-item">
-                    <img src="road_going_from_the_village.jpeg" alt="Road from the village">
+                    <img src="road_going_from_the_village.jpeg" alt="Road from the village" loading="lazy" decoding="async">
                 </div>
                 <div class="gallery-item">
-                    <img src="view_from_nearest_marketplace.jpg" alt="View from nearest marketplace">
+                    <img src="view_from_nearest_marketplace.jpg" alt="View from nearest marketplace" loading="lazy" decoding="async">
                 </div>
                 <div class="gallery-item">
-                    <img src="view_of_new_tehri.jpeg" alt="View of New Tehri">
+                    <img src="view_of_new_tehri.jpeg" alt="View of New Tehri" loading="lazy" decoding="async">
                 </div>
                 <div class="gallery-item">
-                    <img src="property_1.png" alt="Chandrabadni Homestay property">
+                    <img src="property_1.png" alt="Chandrabadni Homestay property" loading="lazy" decoding="async">
                 </div>
                 <div class="gallery-item">
-                    <img src="property_2.jpeg" alt="Chandrabadni Homestay property">
-                </div>
-                <div class="gallery-item">
-                    <img src="village_road_2026_snow_fall.jpeg" alt="Village road in snowfall 2026">
+                    <img src="property_2.jpeg" alt="Chandrabadni Homestay property" loading="lazy" decoding="async">
                 </div>
             </div>
         </div>
@@ -1351,7 +1418,7 @@
     <!-- Footer -->
     <footer>
         <div class="container">
-            <p>© 2025 Chandrabadni Homestay | Karas, Tehri Garhwal, Uttarakhand</p>
+            <p>© 2026 Chandrabadni Homestay | Karas, Tehri Garhwal, Uttarakhand</p>
             <p style="margin-top: 0.5rem; opacity: 0.7;">Eco-Friendly · Community-Run · Sustainable Tourism</p>
         </div>
     </footer>

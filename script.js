@@ -61,3 +61,23 @@ document.querySelectorAll('.experience-card, .package-card, .team-member, .featu
     el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
     observer.observe(el);
 });
+
+// ─── Booking enquiry form → WhatsApp ───
+const bookingForm = document.getElementById('bookingForm');
+if (bookingForm) {
+    bookingForm.addEventListener('submit', function (e) {
+        e.preventDefault();
+        const name = document.getElementById('bfName').value.trim();
+        const checkin = document.getElementById('bfCheckin').value;
+        const checkout = document.getElementById('bfCheckout').value;
+        const guests = document.getElementById('bfGuests').value;
+        const pkg = document.getElementById('bfPackage').value;
+        const msg = 'Hi, I am interested in booking Chandrabadni Homestay.\n' +
+            'Name: ' + name + '\n' +
+            'Check-in: ' + checkin + '\n' +
+            'Check-out: ' + checkout + '\n' +
+            'Guests: ' + guests + '\n' +
+            'Package: ' + pkg;
+        window.open('https://wa.me/918954979703?text=' + encodeURIComponent(msg), '_blank');
+    });
+}
